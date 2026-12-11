@@ -193,7 +193,7 @@ public class MelAuthAdminFX implements Initializable, MelAuthAdmin, MelNotificat
                 ErrorController errorController = (ErrorController) contentController;
                 errorController.showError(service);
             });
-        } else if (showProperties) {
+        } else if (showProperties && bootLoaderFX.getPropertiesFXML(melService) != null) {
             loadServicePropertiesFX(bootLoaderFX.getPropertiesFXML(melService), bootLoaderFX.getResourceBundle(locale), serviceJoinServiceType);
         } else {
             loadServiceSettingsFX(bootLoaderFX.getEditFXML(melService), bootLoaderFX.getResourceBundle(locale), serviceJoinServiceType);

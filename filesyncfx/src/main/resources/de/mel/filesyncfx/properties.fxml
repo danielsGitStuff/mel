@@ -2,10 +2,9 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.Font?>
 <VBox xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="de.mel.filesync.gui.FileSyncFXPropertiesBaseController">
-    <GridPane maxWidth="1.7976931348623157E308" VBox.vgrow="ALWAYS"  hgap="8" vgap="4">
+    <GridPane styleClass="gp-default" VBox.vgrow="ALWAYS">
         <columnConstraints>
             <ColumnConstraints hgrow="NEVER"/>
             <ColumnConstraints hgrow="ALWAYS"/>
@@ -13,7 +12,7 @@
         <Label styleClass="lbl-kv-left" text="%edit.role" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
         <Label styleClass="lbl-kv-right" fx:id="lblRole" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
         <Label styleClass="lbl-kv-left" text="%edit.name" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
-        <TextField styleClass="lbl-kv-right" fx:id="txtName" maxWidth="1.7976931348623157E308" text="Example Name"
+        <TextField styleClass="lbl-kv-right" fx:id="txtName"  text="Example Name"
                    GridPane.columnIndex="1"
                    GridPane.hgrow="ALWAYS" GridPane.rowIndex="1" editable="false"/>
         <Label styleClass="lbl-kv-left" text="%edit.path" GridPane.columnIndex="0" GridPane.rowIndex="2"/>

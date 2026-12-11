@@ -1,0 +1,23 @@
+plugins {
+    id 'mel-kotlin-jvm-library'
+}
+
+group = 'de.mel'
+version = '1.0.94d8455_dev'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:6.0.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    api project(':auth')
+    api project(':fun.with')
+    testImplementation project(':auth')
+}
+
+test {
+    useJUnitPlatform()
+}

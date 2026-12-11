@@ -102,3 +102,9 @@
     -fx-font-weight: bold;
 }
 
+
+.gp-default {
+    -fx-max-width: Infinity;
+    -fx-hgap: 8;
+    -fx-vgap: 4;
+}

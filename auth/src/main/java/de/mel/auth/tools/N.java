@@ -4,14 +4,13 @@ import de.mel.Lok;
 import de.mel.sql.ISQLResource;
 import de.mel.sql.SQLTableObject;
 import de.mel.sql.SqlQueriesException;
+import fun.with.interfaces.actions.ActionFunction;
+import fun.with.interfaces.actions.ActionSupplier;
 
 import java.lang.reflect.Array;
 import java.lang.reflect.Field;
-import java.lang.reflect.Method;
 import java.util.*;
-import java.util.concurrent.Callable;
 import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.Semaphore;
 
 /**
  * Syntactic sugar. Saves you lots of try/catches. calls e.stacktrace() per default.
@@ -108,17 +107,24 @@ public class N {
         return N.runner.runResultRTE(noTryRunnable);
     }
 
-    public static void rteBlocking(N.INoTryRunnable... noTryRunnables){
+    public static <T, Auto extends AutoCloseable> T rteAuto(ActionSupplier<Auto> producer, ActionFunction<Auto, T> f) {
+        try (Auto a = producer.get()) {
+            return f.apply(a);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static void rteBlocking(N.INoTryRunnable... noTryRunnables) {
         CountDownLatch latch = new CountDownLatch(2);
         new Thread(() -> {
             try {
                 for (INoTryRunnable noTryRunnable : noTryRunnables) {
                     noTryRunnable.run();
                 }
-            }catch (Exception e){
+            } catch (Exception e) {
                 throw new RuntimeException(e);
-            }
-            finally {
+            } finally {
                 latch.countDown();
             }
         }).start();

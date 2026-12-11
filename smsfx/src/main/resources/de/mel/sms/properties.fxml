@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox spacing="8.0" xmlns="http://javafx.com/javafx/8.0.121"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.mel.sms.gui.SmsFXPropertiesController">
+    <GridPane styleClass="gp-default" VBox.vgrow="ALWAYS">
+        <columnConstraints>
+            <ColumnConstraints hgrow="NEVER"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+            <ColumnConstraints hgrow="NEVER"/>
+        </columnConstraints>
+        <Label styleClass="lbl-kv-left" text="%edit.role" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <Label styleClass="lbl-kv-right" fx:id="lblRole" GridPane.columnIndex="1" GridPane.rowIndex="0"
+               style="-fx-font-weight: bold;"/>
+        <Label styleClass="lbl-kv-left"  text="%edit.status" GridPane.columnIndex="0"
+               GridPane.rowIndex="1"/>
+        <Label styleClass="lbl-kv-right" fx:id="lblStatus" text="%edit.status" GridPane.columnIndex="1"
+               GridPane.rowIndex="1"/>
+<!--        <Button fx:id="btnSync" text="%edit.syncNow" onAction="#onSyncNow" GridPane.columnIndex="1"-->
+<!--                GridPane.rowIndex="1"/>-->
+        <Label styleClass="lbl-kv-left" text="%edit.name" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="txtName" text="Example Name" GridPane.columnIndex="1" editable="false"
+                   GridPane.hgrow="ALWAYS" GridPane.rowIndex="2"/>
+
+        <Label styleClass="lbl-kv-left" text="%edit.secret" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <TextField fx:id="txtSecret" promptText="%create.secretPrompt" GridPane.hgrow="ALWAYS" GridPane.columnIndex="1"
+                   GridPane.rowIndex="3" editable="false" />
+
+
+        <CheckBox fx:id="chkShareSecret" text="%create.shareSecret" selected="false" GridPane.columnIndex="1"
+                  GridPane.rowIndex="5" disable="true"/>
+<!--        <Button styleClass="lbl-kv-right" text="%edit.unlock" GridPane.hgrow="ALWAYS" onAction="#onApplySecret"-->
+<!--                GridPane.columnIndex="1" GridPane.rowIndex="6" GridPane.columnSpan="1"/>-->
+
+        <Label styleClass="lbl-kv-left" text="%edit.search" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+        <TextField fx:id="txtSearch" promptText="%edit.searchPrompt" GridPane.columnIndex="1" GridPane.rowIndex="7"
+                   GridPane.columnSpan="2"/>
+        <SplitPane dividerPositions="0.32" VBox.vgrow="ALWAYS" prefHeight="320.0" GridPane.columnIndex="1"
+                   GridPane.rowIndex="8" GridPane.columnSpan="1">
+            <ListView fx:id="listThreads"/>
+            <ListView fx:id="listMessages"/>
+        </SplitPane>
+    </GridPane>
+
+</VBox>

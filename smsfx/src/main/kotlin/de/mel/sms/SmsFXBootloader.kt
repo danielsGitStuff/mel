@@ -10,7 +10,7 @@ import java.util.ResourceBundle
 class SmsFXBootloader : SmsBootloader(), BootLoaderFX<SmsService> {
     override fun getCreateFXML(): String = "de/mel/sms/create.embedded.fxml"
 
-    override fun getPropertiesFXML(melService: SmsService): String? = null
+    override fun getPropertiesFXML(melService: SmsService): String = "de/mel/sms/properties.fxml"
 
     override fun embedCreateFXML(): Boolean = true
 

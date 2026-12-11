@@ -337,7 +337,6 @@ public class CertificateManager extends FileRelatedManager {
     }
 
     public SSLContext getSSLContext() throws UnrecoverableKeyException, NoSuchAlgorithmException, KeyStoreException, KeyManagementException {
-        // todo android der Hurensohn
         KeyManagerFactory kmf = null;
         try {
             kmf = KeyManagerFactory.getInstance("X509");
@@ -348,7 +347,7 @@ public class CertificateManager extends FileRelatedManager {
             try {
                 kmf = KeyManagerFactory.getInstance("SunX509");
             } catch (Exception e) {
-                Lok.error("SunX509 failed");
+                throw new RuntimeException(e);
             }
         kmf.init(keyStore, PASS.toCharArray());
         TrustManagerFactory tmf = TrustManagerFactory.getInstance("X509");
@@ -519,13 +518,7 @@ public class CertificateManager extends FileRelatedManager {
         try {
             socket.setEnabledProtocols(new String[]{"TLSv1.2"});
         } catch (Exception e) {
-            try {
-                Lok.error("TLSv1.2 unavailable trying v1.1");
-                socket.setEnabledProtocols(new String[]{"TLSv1.1"});
-            } catch (Exception ee) {
-                Lok.error("TLSv1.2 unavailable trying v1");
-                socket.setEnabledProtocols(new String[]{"TLSv1"});
-            }
+            throw new RuntimeException(e);
         }
         String[] cipherArray = filterCipherSuites(socket.getEnabledCipherSuites());
         socket.setEnabledCipherSuites(cipherArray);

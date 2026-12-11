@@ -33,7 +33,7 @@ includeBuild '../build-logic'
 includeBuild '../fun.with'
 rootProject.name = 'mel'
 
-['auth', 'contacts', 'filedump', 'filesync', 'json', 'konsole', 'lok', 'serialize', 'sql', 'testtools'].each { name ->
+['auth', 'contacts', 'filedump', 'filesync', 'json', 'konsole', 'location', 'lok', 'serialize', 'sms', 'sql', 'testtools'].each { name ->
     include ":${name}"
     project(":${name}").projectDir = file("../${name}")
 }

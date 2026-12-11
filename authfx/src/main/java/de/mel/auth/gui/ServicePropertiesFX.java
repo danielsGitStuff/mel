@@ -68,7 +68,6 @@ public abstract class ServicePropertiesFX<T extends MelService> extends AuthSett
             melAuthService.unregisterMelService(dbService.getUuid().v());
             melAuthService.getDatabaseManager().deleteService(dbService.getId().v());
         });
-
     }
 
     public void feed(MelServiceProperties<?> serviceProperties) {

@@ -21,8 +21,8 @@ dependencies {
     api project(':konsole')
     api project(':sql')
     implementation libs.kotlin.coroutines
-    implementation libs.bouncycastle.jdk18.pkix
-    implementation libs.bouncycastle.jdk18.prov
+    api libs.bouncycastle.jdk18.pkix
+    api libs.bouncycastle.jdk18.prov
     implementation libs.sqlite.jdbc
 //    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8"
 //    implementation 'org.bouncycastle:bcprov-jdk18on:1.82'
