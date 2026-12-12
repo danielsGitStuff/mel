@@ -99,6 +99,7 @@ public class QueryMap {
             MD5er md5er = new MD5er();
             md5er.hash(this.httpExchange.getProtocol());
             md5er.hash(this.httpExchange.getRequestMethod());
+            md5er.hash(this.httpExchange.getHttpContext().getPath());
             this.getMap().forEach((k, v) -> md5er.hash(k).hash(v));
             this.hash = md5er.digest();
         }
