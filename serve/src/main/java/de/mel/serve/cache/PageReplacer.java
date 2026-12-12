@@ -22,7 +22,6 @@ public class PageReplacer {
         String pageString = page.getString();
         Map<String, List<ReplacementPosition>> replacementTags = page.getReplacementTags();
         List<ReplacementPosition> positions = replacementTags.getOrDefault(this.tagName, List.of());
-
         for (ReplacementPosition pos : positions) {
             String replacement = modifier.apply(page, queryMap);
             String pre = pageString.substring(0, pos.getIdxStart());
@@ -33,6 +32,6 @@ public class PageReplacer {
             remainingPositions.remove(pos);
             remainingPositions.forEach(other -> other.shift(pos.getIdxStart(), shift));
         }
-        page.finalize(pageString);
+        page.setString(pageString);
     }
 }

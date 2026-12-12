@@ -62,9 +62,14 @@ public class Page {
         return this.string;
     }
 
-    public void finalize(String pageString) {
-        this.bytes = pageString.getBytes(StandardCharsets.UTF_8);
+    public void freeTempData() {
+        this.bytes = this.string.getBytes(StandardCharsets.UTF_8);
         this.tagName2position = null;
         this.string = null;
+    }
+
+    public Page setString(String string) {
+        this.string = string;
+        return this;
     }
 }

@@ -30,6 +30,7 @@ public class PageEnricher {
         if (!queryMap.didCacheAnswer()) {
             Set<ReplacementPosition> remainingPositions = page.getReplacementTags().values().stream().flatMap(Collection::stream).collect(Collectors.toCollection(HashSet::new));
             this.replacers.forEach(r -> r.run(page, queryMap, remainingPositions));
+            page.freeTempData();
             cache.respondPage(queryMap.wantsCached(), queryMap, page);
         }
     }
