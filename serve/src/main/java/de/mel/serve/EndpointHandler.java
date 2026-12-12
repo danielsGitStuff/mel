@@ -8,6 +8,7 @@ import de.mel.auth.tools.N;
 import de.mel.execute.SqliteExecutor;
 import de.mel.serve.cache.PageCache;
 import de.mel.serve.cache.PageFileReference;
+import de.mel.serve.cache.PageReplacer;
 import de.mel.serve.context.ContextHandler;
 import de.mel.sql.RWLock;
 import de.mel.sql.SQLQueries;
@@ -77,7 +78,10 @@ public class EndpointHandler implements EndpointListener {
                 .handle(queryMap -> {
                     Lok.info("no 1");
                     queryMap.respondCached()
-                            .respondPage(PageFileReference.of("/de/mel/serve/test/error.html"));
+                            .loadPage(PageFileReference.of("/de/mel/serve/test/error.html"))
+                            .withReplacer(PageReplacer.of("replaceMe", (page, qm) -> "replaced"))
+                            .withReplacer(PageReplacer.of("replaceMeToo", (page, qm) -> "replacedToo"))
+                            .respond();
                     return true;
                 })
                 .withGET()

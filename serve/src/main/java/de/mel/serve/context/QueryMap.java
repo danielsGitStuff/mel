@@ -1,7 +1,9 @@
 package de.mel.serve.context;
 
 import com.sun.net.httpserver.HttpExchange;
+import de.mel.serve.cache.Page;
 import de.mel.serve.cache.PageCache;
+import de.mel.serve.cache.PageEnricher;
 import de.mel.serve.cache.PageFileReference;
 import de.mel.sql.MD5er;
 
@@ -17,6 +19,15 @@ public class QueryMap {
 
     private boolean useCache = false;
     private String hash;
+    private boolean cacheAnswered = false;
+
+    public boolean didCacheAnswer() {
+        return cacheAnswered;
+    }
+
+    public boolean wantsCached(){
+        return this.useCache;
+    }
 
     public static Map<String, String> parse(String text) {
         Map<String, String> map = new LinkedHashMap<>();
@@ -75,6 +86,7 @@ public class QueryMap {
     public QueryMap respondCached() {
         assert pageCache != null;
         this.useCache = true;
+        this.cacheAnswered = this.pageCache.respondPage(this);
         return this;
     }
 
@@ -91,5 +103,9 @@ public class QueryMap {
             this.hash = md5er.digest();
         }
         return this.hash;
+    }
+
+    public PageEnricher loadPage(PageFileReference reference) {
+        return new PageEnricher(this.pageCache, new Page(reference), this);
     }
 }
